@@ -1,8 +1,7 @@
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from backend.app.db.base import Base
-from backend.app.modules.accounts.models.role import Role
+from app.db.base import Base
 
 
 class User(Base):
