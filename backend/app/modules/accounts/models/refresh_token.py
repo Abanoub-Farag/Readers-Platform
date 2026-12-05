@@ -25,7 +25,7 @@ class RefreshToken(Base):
         nullable=False
     )
 
-    expired_at: Mapped[datetime] = mapped_column(
+    expires_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False
     )
