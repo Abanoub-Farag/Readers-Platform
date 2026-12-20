@@ -9,12 +9,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 
 from app.db.base import Base
-from app.modules.accounts.models import (
-    user, 
-    user_role, 
-    role, 
-    refresh_token
-)
+from app.db import models
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

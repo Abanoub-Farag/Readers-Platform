@@ -2,13 +2,13 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import secrets
 
+from argon2 import PasswordHasher
 import jwt
-from pwdlib import PasswordHash
 
 from app.core.config import get_settings
 
 settings = get_settings()
-password_hash = PasswordHash.recommended()
+password_hash = PasswordHasher()
 
 
 def hash_password(password: str) -> str:

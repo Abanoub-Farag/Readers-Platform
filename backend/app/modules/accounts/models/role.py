@@ -19,6 +19,6 @@ class Role(Base):
     )
 
     users: Mapped[list["User"]] = relationship(
-        secondary="user_role",
+        secondary="user_roles",
         back_populates="roles"
     )

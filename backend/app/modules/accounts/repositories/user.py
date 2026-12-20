@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import insert, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.accounts.models.user import User
@@ -26,3 +26,12 @@ class UserRepository:
         )
 
         return result.scalar_one_or_none()
+
+
+    async def create(self, user_data: dict) -> User:
+        user = User(**user_data)
+
+        self.db.add(user)
+        await self.db.flush()
+
+        return user
