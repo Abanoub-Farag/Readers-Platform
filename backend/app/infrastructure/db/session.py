@@ -1,24 +1,21 @@
 from collections.abc import AsyncIterator
-from typing import Annotated
 
-from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from app.core.config import get_settings
-
+from app.infrastructure.config import get_settings
 
 settings = get_settings()
 
-engine = create_async_engine(
-    settings.database_url
-)
+engine = create_async_engine(settings.database_url)
 
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
 
 async def get_db() -> AsyncIterator[AsyncSession]:
     async with SessionLocal() as session:
-        yield session
-
-
-DbSession = Annotated[AsyncSession, Depends(get_db)]
+        try:
+            yield session
+            await session.commit()
+        except Exception:
+            await session.rollback()
+            raise
